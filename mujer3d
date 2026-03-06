@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Día de la Mujer</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#111;
+}
+canvas{
+display:block;
+}
+</style>
+</head>
+
+<body>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+let scene = new THREE.Scene();
+
+let camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+let renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+let geometry = new THREE.TextGeometry("Feliz Día de la Mujer",{
+font: undefined,
+size:2,
+height:0.5
+});
+
+let material = new THREE.MeshStandardMaterial({
+color:0xff4da6
+});
+
+let textMesh = new THREE.Mesh(geometry,material);
+scene.add(textMesh);
+
+camera.position.z = 10;
+
+let light = new THREE.PointLight(0xffffff,1);
+light.position.set(10,10,10);
+scene.add(light);
+
+function animate(){
+requestAnimationFrame(animate);
+
+textMesh.rotation.y += 0.01;
+
+renderer.render(scene,camera);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
